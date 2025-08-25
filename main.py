@@ -25,11 +25,7 @@ while(True):
     if answer == "Exit":
         sc.bye()
         with open("missed_states.csv", "w") as file:
-            unanswered = []
-            for state in states:
-                if state not in answered:
-                    unanswered.append(state)
-
+            unanswered = [status for status in states if status not in answered]
             file.write("\n".join(unanswered))
         break
 
